@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persona Shift Protocol Extension</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body data-theme="PSP" data-power="off">
+  <div class="scanline-grid"></div>
+  <div class="ambient-glow"></div>
+
+  <div class="app">
+    <!-- Top Header -->
+    <header class="hero-header">
+      <div class="brand">
+        <div class="logo-orb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
+            <circle cx="12" cy="12" r="3.2" />
+          </svg>
+        </div>
+        <div>
+          <div class="title-row">
+            <h1>Persona Shift Protocol</h1>
+          </div>
+          <div class="status-line">
+            <span class="pulse-dot off" id="statusDot"></span>
+            <span id="statusText">Extension is Off</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Top-Right Power Off Button (Shown When Extension is On) -->
+      <button
+        type="button"
+        id="headerPowerOffBtn"
+        class="scifi-mini-off hidden"
+        title="Turn Off Extension"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M12 2v10" />
+          <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
+        </svg>
+        <span>Power Off</span>
+      </button>
+    </header>
+
+    <!-- OFF STATE: Large Circular Power On Button -->
+    <main class="offline-deck" id="offlineDeck">
+      <div class="telemetry-strip">
+        <span>Status: Off</span>
+        <span>Gemini • ChatGPT • Claude</span>
+      </div>
+
+      <div class="reactor-stage">
+        <div class="orbit-ring outer"></div>
+        <div class="orbit-ring middle"></div>
+        <div class="orbit-ring inner"></div>
+
+        <button type="button" id="igniteBtn" class="reactor-core-btn">
+          <svg class="core-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M12 2v9" />
+            <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
+          </svg>
+          <span class="core-title">Power On</span>
+          <span class="core-sub">Click to turn on extension</span>
+        </button>
+      </div>
+
+      <div class="offline-caption">
+        <p class="offline-headline">Persona Shift Protocol Extension is Off</p>
+        <p class="offline-desc">
+          Turn it on to select your AI platform (<strong>Gemini</strong>, <strong>ChatGPT</strong>, or <strong>Claude</strong>) and choose between <strong>PSP</strong>, <strong>PSPS</strong>, or <strong>DPSP</strong>.
+        </p>
+      </div>
+    </main>
+
+    <!-- ON STATE: Full Extension Controls -->
+    <div class="online-workspace hidden" id="onlineWorkspace">
+      <!-- Step 1: Select AI Platform -->
+      <section class="glass-card">
+        <div class="card-top">
+          <span class="step-label">1. Select AI Platform</span>
+          <span class="tab-detect-pill" id="currentTabHint">Choose AI</span>
+        </div>
+
+        <div class="ai-grid" role="radiogroup" aria-label="Select AI Platform">
+          <button type="button" class="ai-card active" data-ai="gemini">
+            <span class="ai-icon gemini-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C12.4 7.3 16.7 11.6 22 12C16.7 12.4 12.4 16.7 12 22C11.6 16.7 7.3 12.4 2 12C7.3 11.6 11.6 7.3 12 2Z"/>
+              </svg>
+            </span>
+            <span class="ai-name">Gemini</span>
+            <span class="ai-check">Selected</span>
+          </button>
+
+          <button type="button" class="ai-card" data-ai="chatgpt">
+            <span class="ai-icon gpt-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              </svg>
+            </span>
+            <span class="ai-name">ChatGPT</span>
+            <span class="ai-check">Selected</span>
+          </button>
+
+          <button type="button" class="ai-card" data-ai="claude">
+            <span class="ai-icon claude-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
+              </svg>
+            </span>
+            <span class="ai-name">Claude</span>
+            <span class="ai-check">Selected</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 2: Protocol Mode Switcher -->
+      <section class="glass-card">
+        <div class="card-top">
+          <span class="step-label">2. Protocol Mode</span>
+          <span class="mode-tag" id="modeTag">PSP v2.1</span>
+        </div>
+
+        <div class="protocol-tabs" role="tablist">
+          <button type="button" class="seg-btn active" data-mode="PSP">
+            <span class="seg-code">PSP</span>
+            <span class="seg-desc">Persona + Formal</span>
+          </button>
+          <button type="button" class="seg-btn" data-mode="PSPS">
+            <span class="seg-code">PSPS</span>
+            <span class="seg-desc">Squad + Story</span>
+          </button>
+          <button type="button" class="seg-btn" data-mode="DPSP">
+            <span class="seg-code">DPSP</span>
+            <span class="seg-desc">PSP + Sparring</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- PANEL A: PSP -->
+      <section class="glass-card workspace-panel" id="pspPanel">
+        <div class="panel-banner psp-banner">
+          <strong>PSP Mode:</strong> Vibrant in-character lesson (Stage 1) with optional exam-ready Formal Academic Clarification (Stage 2).
+        </div>
+
+        <div class="field-group">
+          <label for="pspPersonaInput">Target Persona</label>
+          <input
+            type="text"
+            id="pspPersonaInput"
+            placeholder="e.g., Koro-sensei, Maomao, Thor, Randy Feltface, Snape..."
+          />
+          <input
+            type="text"
+            id="pspPersonaNoteInput"
+            placeholder="Optional persona style note (leave blank to auto-scan canon)"
+          />
+          <div class="chip-row" data-target="pspPersonaInput">
+            <button type="button" class="chip" data-val="Koro-sensei">Koro-sensei</button>
+            <button type="button" class="chip" data-val="Maomao">Maomao</button>
+            <button type="button" class="chip" data-val="Randy Feltface">Randy Feltface</button>
+            <button type="button" class="chip" data-val="Thor">Thor</button>
+            <button type="button" class="chip" data-val="Professor Snape">Snape</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="pspLanguageInput">Language</label>
+          <div class="combo-row">
+            <input type="text" id="pspLanguageInput" placeholder="e.g., English, Urdu, Japanese..." />
+            <select id="pspLanguagePreset" aria-label="PSP Language Presets">
+              <option value="">Presets</option>
+              <option value="English">English</option>
+              <option value="Urdu">Urdu</option>
+              <option value="Roman Urdu / Hinglish">Roman Urdu</option>
+              <option value="Japanese">Japanese</option>
+              <option value="Spanish">Spanish</option>
+              <option value="Arabic">Arabic</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="toggle-line option-pill">
+          <input type="checkbox" id="pspClarificationToggle" checked />
+          <span>Include <strong>Formal Academic Clarification</strong> (Stage 2 exam reference sheet)</span>
+        </label>
+      </section>
+
+      <!-- PANEL B: PSPS (Squad Cast + Multi-Scenario Scripted Story Menu) -->
+      <section class="glass-card workspace-panel hidden" id="pspsPanel">
+        <div class="studio-top">
+          <div>
+            <span class="unlock-badge">PSPS Squad &amp; Story Settings</span>
+            <h2>Squad &amp; Scenario Builder</h2>
+          </div>
+          <span class="cast-counter" id="castCount">9 characters</span>
+        </div>
+
+        <div class="field-group">
+          <label for="pspsLanguageInput">Language</label>
+          <div class="combo-row">
+            <input type="text" id="pspsLanguageInput" placeholder="e.g., English, Urdu, Japanese..." />
+            <select id="pspsLanguagePreset" aria-label="PSPS Language Presets">
+              <option value="">Presets</option>
+              <option value="English">English</option>
+              <option value="Urdu">Urdu</option>
+              <option value="Roman Urdu / Hinglish">Roman Urdu</option>
+              <option value="Japanese">Japanese</option>
+              <option value="Spanish">Spanish</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Mode Options for PSPS -->
+        <div class="option-stack">
+          <label class="toggle-line option-pill">
+            <input type="checkbox" id="pspsClarificationToggle" checked />
+            <span>Include <strong>Formal Academic Clarification</strong> (Stage 2)</span>
+          </label>
+
+          <label class="toggle-line option-pill">
+            <input type="checkbox" id="pspsEnableDpspToggle" checked />
+            <span>Enable Squad <strong>DPSP Sparring</strong> (type <code>switch to DPSP</code> in chat)</span>
+          </label>
+        </div>
+
+        <!-- Scenario & Scripted Story Arc Section -->
+        <div class="sub-box">
+          <div class="sub-box-header">
+            <label>Scenarios / Scripted Story Arc</label>
+            <span class="mini-badge" id="storyModeBadge">Default Crossover</span>
+          </div>
+
+          <div class="add-char-card">
+            <input
+              type="text"
+              id="newScenarioName"
+              placeholder="Scenario setting (e.g., Battlefield, Royal Dinner, Round Table)"
+            />
+            <input
+              type="text"
+              id="newScenarioDesc"
+              placeholder="Optional scene details (leave blank for automatic AI scan)"
+            />
+            <button type="button" id="addScenarioBtn" class="btn-glass full">+ Add Scenario to Story</button>
+          </div>
+
+          <div class="chip-row" id="quickScenarioChips">
+            <button type="button" class="chip quick-scene-chip" data-name="Round Table Council">Round Table</button>
+            <button type="button" class="chip quick-scene-chip" data-name="Mid-Siege Battlefield">Battlefield</button>
+            <button type="button" class="chip quick-scene-chip" data-name="Candlelit Royal Dinner">Royal Dinner</button>
+            <button type="button" class="chip quick-scene-chip" data-name="Malfunctioning Starship Bridge">Spaceship</button>
+          </div>
+
+          <div class="scenario-list" id="scenarioList"></div>
+        </div>
+
+        <!-- Character Squad Section -->
+        <div class="sub-box">
+          <div class="sub-box-header">
+            <label>Character Squad</label>
+            <div class="roster-toolbar">
+              <button type="button" id="loadDefaultCastBtn" class="btn-mini">Reset 9</button>
+              <button type="button" id="clearCastBtn" class="btn-mini danger">Clear</button>
+            </div>
+          </div>
+
+          <div class="add-char-card">
+            <input
+              type="text"
+              id="newCharName"
+              placeholder="Character name (e.g., Gojo Satoru, Sherlock, GLaDOS)"
+            />
+            <input
+              type="text"
+              id="newCharHint"
+              placeholder="Optional role/trait description (leave blank for auto-scan)"
+            />
+            <button type="button" id="addCharBtn" class="btn-accent full">+ Add Character</button>
+          </div>
+
+          <div class="character-list" id="characterList"></div>
+        </div>
+      </section>
+
+      <!-- PANEL C: DPSP -->
+      <section class="glass-card workspace-panel hidden" id="dpspPanel">
+        <div class="panel-banner dpsp-banner">
+          <strong>DPSP Mode:</strong> Teaches first, then activates live in-character Socratic sparring when you type <code>switch to DPSP</code> in chat (<code>switch to PSP</code> to exit).
+        </div>
+
+        <div class="field-group">
+          <label for="dpspPersonaInput">Target Persona</label>
+          <input
+            type="text"
+            id="dpspPersonaInput"
+            placeholder="e.g., Sosuke Aizen, GLaDOS, Maomao, Professor Snape..."
+          />
+          <input
+            type="text"
+            id="dpspPersonaNoteInput"
+            placeholder="Optional persona style note (leave blank to auto-scan canon)"
+          />
+          <div class="chip-row" data-target="dpspPersonaInput">
+            <button type="button" class="chip" data-val="Sosuke Aizen">Aizen</button>
+            <button type="button" class="chip" data-val="GLaDOS">GLaDOS</button>
+            <button type="button" class="chip" data-val="Maomao">Maomao</button>
+            <button type="button" class="chip" data-val="Professor Snape">Snape</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="dpspLanguageInput">Language</label>
+          <div class="combo-row">
+            <input type="text" id="dpspLanguageInput" placeholder="e.g., English, Urdu, Japanese..." />
+            <select id="dpspLanguagePreset" aria-label="DPSP Language Presets">
+              <option value="">Presets</option>
+              <option value="English">English</option>
+              <option value="Urdu">Urdu</option>
+              <option value="Roman Urdu / Hinglish">Roman Urdu</option>
+              <option value="Japanese">Japanese</option>
+              <option value="Spanish">Spanish</option>
+              <option value="Arabic">Arabic</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="toggle-line option-pill">
+          <input type="checkbox" id="dpspClarificationToggle" checked />
+          <span>Include <strong>Formal Academic Clarification</strong> (Stage 2 before sparring)</span>
+        </label>
+      </section>
+
+      <!-- Step 3: Single-Shot Session Injection -->
+      <section class="glass-card">
+        <div class="arm-header">
+          <div class="arm-info">
+            <span class="arm-pill" id="armBadge">Ready</span>
+            <span class="arm-label" id="armStatusText">Applies once on next send (saves tokens)</span>
+          </div>
+          <button type="button" id="rearmBtn" class="btn-glass">Re-arm Next</button>
+        </div>
+
+        <button type="button" id="injectNowBtn" class="btn-accent full">
+          Apply Protocol to Open AI Chat Box Now
+        </button>
+
+        <p class="helper-note">
+          Injects once into your chat so the AI locks onto the protocol for all follow-ups without re-pasting. Click <strong>Re-arm Next</strong> when starting a new chat.
+        </p>
+      </section>
+
+      <!-- Footer Utilities -->
+      <footer class="footer-actions">
+        <button type="button" id="copyPromptBtn" class="btn-glass">Copy Prompt</button>
+        <button type="button" id="togglePreviewBtn" class="btn-glass">Preview Prompt</button>
+      </footer>
+
+      <pre class="prompt-preview hidden" id="promptPreview"></pre>
+    </div>
+  </div>
+
+  <script src="prompts.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

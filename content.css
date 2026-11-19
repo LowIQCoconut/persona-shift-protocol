@@ -1,0 +1,148 @@
+#psp-floating-hud {
+  --hud-accent: #8b5cf6;
+  position: fixed;
+  bottom: 16px;
+  right: 18px;
+  z-index: 2147483647;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(9, 12, 20, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(139, 92, 246, 0.55);
+  border-radius: 999px;
+  padding: 5px 11px;
+  color: #f3f5fa;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11.5px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+  transition: all 0.25s ease;
+}
+
+#psp-floating-hud[data-mode="PSPS"] {
+  --hud-accent: #ec4899;
+  border-color: rgba(236, 72, 153, 0.55);
+}
+
+#psp-floating-hud[data-mode="DPSP"] {
+  --hud-accent: #10b981;
+  border-color: rgba(16, 185, 129, 0.55);
+}
+
+#psp-floating-hud[data-mode="OFF"],
+#psp-floating-hud.psp-inactive {
+  opacity: 0.85;
+  border-color: rgba(34, 211, 238, 0.35);
+}
+
+#psp-hud-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 11.5px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.psp-hud-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hud-accent);
+  box-shadow: 0 0 8px var(--hud-accent);
+}
+
+#psp-floating-hud.psp-inactive .psp-hud-dot {
+  background: #64748b;
+  box-shadow: none;
+}
+
+#psp-hud-detail {
+  color: #a3acc2;
+  max-width: 170px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#psp-hud-inject {
+  border: 1px solid rgba(139, 92, 246, 0.5);
+  background: rgba(139, 92, 246, 0.22);
+  color: #e9d5ff;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+#psp-hud-inject:hover {
+  opacity: 0.9;
+}
+
+#psp-hud-action {
+  border: none;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+#psp-hud-action:hover {
+  opacity: 0.92;
+}
+
+.psp-pill-ready {
+  background: rgba(16, 185, 129, 0.22);
+  color: #34d399;
+}
+
+.psp-pill-standby {
+  background: rgba(56, 189, 248, 0.22);
+  color: #38bdf8;
+}
+
+.psp-pill-switch {
+  background: rgba(96, 165, 250, 0.22);
+  color: #93c5fd;
+}
+
+.psp-pill-engage {
+  background: rgba(34, 211, 238, 0.22);
+  color: #67e8f9;
+  border: 1px solid rgba(34, 211, 238, 0.45) !important;
+}
+
+/* In-Page Feedback Toast */
+#psp-page-toast {
+  position: fixed;
+  bottom: 58px;
+  right: 18px;
+  z-index: 2147483647;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #f8fafc;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#psp-page-toast.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
