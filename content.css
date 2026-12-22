@@ -1,0 +1,308 @@
+#psp-hud-dock {
+  position: fixed;
+  bottom: 16px;
+  right: 18px;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* =========================================================
+   DPSP LIVE STOPWATCH FLOATING MODULE
+   ========================================================= */
+#psp-stopwatch-hud {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(7, 11, 19, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(16, 185, 129, 0.55);
+  border-radius: 999px;
+  padding: 5px 11px;
+  color: #f3f6fc;
+  font-size: 11.5px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 14px rgba(16, 185, 129, 0.22);
+  transition: all 0.25s ease;
+}
+
+#psp-stopwatch-hud.psp-sw-hidden {
+  display: none !important;
+}
+
+.psp-sw-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #64748b;
+  flex-shrink: 0;
+}
+
+#psp-stopwatch-hud[data-sw-state="waiting"] {
+  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 14px rgba(56, 189, 248, 0.25);
+}
+
+#psp-stopwatch-hud[data-sw-state="waiting"] .psp-sw-pulse {
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+  animation: pspSwBlink 1.1s ease-in-out infinite;
+}
+
+#psp-stopwatch-hud[data-sw-state="running"] {
+  border-color: rgba(16, 185, 129, 0.75);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(16, 185, 129, 0.35);
+}
+
+#psp-stopwatch-hud[data-sw-state="running"] .psp-sw-pulse {
+  background: #10b981;
+  box-shadow: 0 0 9px #10b981;
+  animation: pspSwBlink 1s ease-in-out infinite;
+}
+
+#psp-stopwatch-hud[data-sw-state="warning"] {
+  border-color: rgba(245, 158, 11, 0.8);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(245, 158, 11, 0.4);
+}
+
+#psp-stopwatch-hud[data-sw-state="warning"] .psp-sw-pulse {
+  background: #fbbf24;
+  box-shadow: 0 0 10px #fbbf24;
+  animation: pspSwBlink 0.65s ease-in-out infinite;
+}
+
+#psp-stopwatch-hud[data-sw-state="overtime"] {
+  background: rgba(32, 10, 18, 0.96);
+  border-color: rgba(244, 63, 94, 0.9);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5), 0 0 22px rgba(244, 63, 94, 0.55);
+  animation: pspOvertimePulse 1.3s ease-in-out infinite;
+}
+
+#psp-stopwatch-hud[data-sw-state="overtime"] .psp-sw-pulse {
+  background: #fb7185;
+  box-shadow: 0 0 10px #fb7185;
+}
+
+@keyframes pspSwBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes pspOvertimePulse {
+  0%, 100% {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 14px rgba(244, 63, 94, 0.45);
+  }
+  50% {
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5), 0 0 26px rgba(244, 63, 94, 0.8);
+  }
+}
+
+.psp-sw-label {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+}
+
+#psp-stopwatch-hud[data-sw-state="running"] .psp-sw-label {
+  background: rgba(16, 185, 129, 0.22);
+  color: #34d399;
+}
+
+#psp-stopwatch-hud[data-sw-state="warning"] .psp-sw-label {
+  background: rgba(245, 158, 11, 0.24);
+  color: #fbbf24;
+}
+
+#psp-stopwatch-hud[data-sw-state="overtime"] .psp-sw-label {
+  background: rgba(244, 63, 94, 0.28);
+  color: #fda4af;
+}
+
+.psp-sw-clock {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.psp-sw-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  border-radius: 999px;
+  width: 21px;
+  height: 21px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 10px;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.15s ease;
+}
+
+.psp-sw-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+/* =========================================================
+   MAIN PROTOCOL FLOATING HUD PILL
+   ========================================================= */
+#psp-floating-hud {
+  --hud-accent: #8b5cf6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(9, 12, 20, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(139, 92, 246, 0.55);
+  border-radius: 999px;
+  padding: 5px 11px;
+  color: #f3f5fa;
+  font-size: 11.5px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+  transition: all 0.25s ease;
+}
+
+#psp-floating-hud[data-mode="PSPS"] {
+  --hud-accent: #ec4899;
+  border-color: rgba(236, 72, 153, 0.55);
+}
+
+#psp-floating-hud[data-mode="DPSP"] {
+  --hud-accent: #10b981;
+  border-color: rgba(16, 185, 129, 0.55);
+}
+
+#psp-floating-hud[data-mode="OFF"],
+#psp-floating-hud.psp-inactive {
+  opacity: 0.85;
+  border-color: rgba(34, 211, 238, 0.35);
+}
+
+#psp-hud-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 11.5px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.psp-hud-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hud-accent);
+  box-shadow: 0 0 8px var(--hud-accent);
+}
+
+#psp-floating-hud.psp-inactive .psp-hud-dot {
+  background: #64748b;
+  box-shadow: none;
+}
+
+#psp-hud-detail {
+  color: #a3acc2;
+  max-width: 195px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#psp-hud-inject {
+  border: 1px solid rgba(139, 92, 246, 0.5);
+  background: rgba(139, 92, 246, 0.22);
+  color: #e9d5ff;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+#psp-hud-inject:hover {
+  opacity: 0.9;
+}
+
+#psp-hud-action {
+  border: none;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+#psp-hud-action:hover {
+  opacity: 0.92;
+}
+
+.psp-pill-ready {
+  background: rgba(16, 185, 129, 0.22);
+  color: #34d399;
+}
+
+.psp-pill-standby {
+  background: rgba(56, 189, 248, 0.22);
+  color: #38bdf8;
+}
+
+.psp-pill-switch {
+  background: rgba(96, 165, 250, 0.22);
+  color: #93c5fd;
+}
+
+.psp-pill-engage {
+  background: rgba(34, 211, 238, 0.22);
+  color: #67e8f9;
+  border: 1px solid rgba(34, 211, 238, 0.45) !important;
+}
+
+/* In-Page Feedback Toast */
+#psp-page-toast {
+  position: fixed;
+  bottom: 92px;
+  right: 18px;
+  z-index: 2147483647;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #f8fafc;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#psp-page-toast.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
